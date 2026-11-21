@@ -223,6 +223,15 @@ in
         disabledTests = (old.disabledTests or [ ]) ++ [ "test_show" ];
       });
     })
+    # unblob 26.3.30: test_extractall_ignores_gnu_timestamp_prefix fails in the
+    # Nix build sandbox (extracted Vagrantfile missing), breaking system-path.
+#    (final: prev: {
+#      unblob = prev.unblob.overridePythonAttrs (old: {
+#        disabledTests = (old.disabledTests or [ ]) ++ [
+#          "test_extractall_ignores_gnu_timestamp_prefix"
+#        ];
+#      });
+#    })
   ];
 
   environment.systemPackages = with pkgs; [
@@ -236,6 +245,7 @@ in
     arandr
     arduino-ide # Open-source electronics prototyping platform
     ausweisapp
+    apktool # Tool for reverse engineering Android apk files
     azure-cli
     bat
     bc
@@ -267,6 +277,7 @@ in
     croc # Terminal file transfer
     curl
     curlie # Terminal HTTP client
+    cutterPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
     dbeaver-bin
     dconf
     ddcui # Graphical user interface for ddcutil - control monitor settings
@@ -293,6 +304,15 @@ in
     flameshot
     frogmouth # Terminal markdown viewer
     fzf # Command-line fuzzy finder for files, command history, processes, and more, with interactive preview and multi-select capabilities
+    ghidra-extensions.findcrypt # Ghidra analysis plugin to locate cryptographic constants
+    ghidra-extensions.ghidra-delinker-extension # Ghidra extension for delinking executables back to object files
+    ghidra-extensions.ghidra-firmware-utils # Ghidra utilities for analyzing PC firmware
+    ghidra-extensions.ghidra-golanganalyzerextension # Facilitates the analysis of Golang binaries using Ghidra
+    ghidra-extensions.ghidraninja-ghidra-scripts # Scripts for the Ghidra software reverse engineering suite
+    ghidra-extensions.gnudisassembler # Leverage the binutils disassembler capabilities for various processors
+    ghidra-extensions.lightkeeper # Port of the Lighthouse plugin to GHIDRA
+    ghidra-extensions.machinelearning # Finds functions using ML
+    ghidra # Software reverse engineering (SRE) suite of tools
     ghostty # Terminal emulator with a focus on performance and simplicity, written in Rust
     gimp3-with-plugins # GNU Image Manipulation Program
     girouette # Modern Unix weather
@@ -315,6 +335,7 @@ in
     gxmessage # Graphical message box utility for X11, similar to `zenity` or `kdialog`, allowing you to display simple dialog boxes from shell scripts or the command line
     hexedit # View and edit files in hexadecimal or in ASCII
     hextazy # TUI hexeditor in Rust with colored bytes
+    hopper # MacOS and Linux Disassembler
     htop # Interactive system monitor (like a better 'top')
     httpie # Terminal HTTP client
     hueadm # Terminal Philips Hue client
@@ -333,7 +354,9 @@ in
     iotop-c # Terminal I/O monitor with a top-like interface, written in C for better performance and lower resource usage compared to the original Python version
     iproute2 # Collection of utilities for controlling TCP/IP networking and traffic control in Linux
     iptables # Program to configure the Linux IP packet filtering ruleset
+    jadx # Dex to Java decompiler
     javaPackages.compiler.temurin-bin.jdk-21
+    jdk # Open-source Java Development Kit
     joplin-cli # Command-line interface for Joplin, allowing you to manage your notes and notebooks from the terminal, with support for synchronization and encryption
     joplin-desktop # Open-source note-taking and to-do application with markdown support, synchronization, and end-to-end encryption
     jpegoptim # Optimize JPEG files
@@ -351,7 +374,7 @@ in
     libnotify
     libpng # PNG image support (including transparent images)
     libraw # RAW image format support (for images from digital cameras)
-    libreoffice-still
+    libreoffice
     librewolf # Fork of Firefox, focused on privacy, security and freedom
     libsecret # Library for storing and retrieving passwords and other secrets (also used by vkbasalt to store shader-repo API keys)
     libtheora # Theora video compression codec (open VP3 implementation)
@@ -383,6 +406,7 @@ in
     mfcl3770cdwcupswrapper
     mfcl3770cdwlpr # Brother MFCL3770CDW driver
     microcode-intel # Microcode for Intel processors
+    unstable.mitmproxy # Man-in-the-middle proxy
     mjpg-streamer # Takes JPGs from Linux-UVC compatible webcams, filesystem or other input plugins and streams them as M-JPEG via HTTP to webbrowsers, VLC and other software
     most # Terminal pager with advanced features (e.g., multiple windows, horizontal scrolling, mouse support)
     mpv # Backend for SMPlayer.
@@ -428,6 +452,9 @@ in
     qbittorrent # Featureful free software BitTorrent client
     remmina
     rich-cli # Terminal file previewer with support for images, PDFs, markdown, and more, using the rich library for beautiful formatting
+    rizinPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
+    rizinPlugins.sigdb # Rizin FLIRT Signature Database
+    rizin # UNIX-like reverse engineering framework and command-line toolset
     rofi-rbw-x11 # Rofi frontend for Bitwarden
     rpi-imager # Raspberry Pi Imaging Utility
     rsync
@@ -453,7 +480,6 @@ in
     tailspin # Log file highlighter
     tail-tray # Tray icon to manage Tailscale
     teams-for-linux
-    teamviewer
     tesseract # Terminal OCR (Optical Character Recognition) tool to extract text from images, supporting multiple languages and output formats
     testdisk # Data recovery utilities
     thunderbird # Full-featured e-mail client
@@ -461,8 +487,10 @@ in
     tmux
     tor-browser # Privacy-focused browser routing traffic through the Tor network
     tree
+    tshark # Powerful network protocol analyzer
     udiskie
     udisks
+    unblob # Extract files from any kind of container formats
     unrar
     unstable.officecli # Command-line tool for creating, reading and editing Office documents
     unstable.opencode-desktop # AI coding agent desktop client
@@ -480,6 +508,7 @@ in
     vkbasalt # Vulkan post-processing (e.g., contrast, sharpening)
     vkd3d # Direct3D 12 to Vulkan translation (Wine/Proton)
     vlc
+    wabt # WebAssembly Binary Toolkit
     watch
     webcamoid # Webcam Capture Software
     webex # All-in-one app to call, meet, message, and get work done
@@ -1496,8 +1525,6 @@ in
       UseDns = false;
     };
   };
-
-  services.teamviewer.enable = false;
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
