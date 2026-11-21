@@ -389,7 +389,7 @@ in
     libnotify
     libpng # PNG image support (including transparent images)
     libraw # RAW image format support (for images from digital cameras)
-    libreoffice-still
+    libreoffice
     librewolf # Fork of Firefox, focused on privacy, security and freedom
     libsecret # Library for storing and retrieving passwords and other secrets (also used by vkbasalt to store shader-repo API keys)
     libtheora # Theora video compression codec (open VP3 implementation)
@@ -421,6 +421,7 @@ in
     mfcl3770cdwcupswrapper
     mfcl3770cdwlpr # Brother MFCL3770CDW driver
     microcode-intel # Microcode for Intel processors
+    unstable.mitmproxy # Man-in-the-middle proxy
     mjpg-streamer # Takes JPGs from Linux-UVC compatible webcams, filesystem or other input plugins and streams them as M-JPEG via HTTP to webbrowsers, VLC and other software
     most # Terminal pager with advanced features (e.g., multiple windows, horizontal scrolling, mouse support)
     mpv # Backend for SMPlayer.
@@ -456,15 +457,13 @@ in
     pdfchain
     pdfstudioviewer
     pdftk
-    # doCheck disabled: upstream regression tests fail (nixpkgs#569095)
-    (unstable.pgadmin4-desktopmode.overridePythonAttrs { doCheck = false; }) # Administration and development platform for PostgreSQL. Desktop Mode
     platformio # Open source ecosystem for IoT development
     pngoptimizer # PNG optimizer and converter
     poppler-utils # PDF rendering library
     powershell # Powerful cross-platform (Windows, Linux, and macOS) shell and scripting language based on .NET
     powertop # Analyze power consumption on Intel-based laptops
-    qbittorrent
     qbittorrent # Featureful free software BitTorrent client
+    qFlipper # Cross-platform desktop tool to manage your flipper device
     remmina
     rich-cli # Terminal file previewer with support for images, PDFs, markdown, and more, using the rich library for beautiful formatting
     rizinPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
@@ -495,7 +494,6 @@ in
     tailspin # Log file highlighter
     tail-tray # Tray icon to manage Tailscale
     teams-for-linux
-    teamviewer
     tesseract # Terminal OCR (Optical Character Recognition) tool to extract text from images, supporting multiple languages and output formats
     testdisk # Data recovery utilities
     thunderbird # Full-featured e-mail client
@@ -1589,8 +1587,6 @@ in
       UseDns = false;
     };
   };
-
-  services.teamviewer.enable = false;
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
