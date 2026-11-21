@@ -237,8 +237,12 @@ in
         disabledTests = (old.disabledTests or [ ]) ++ [ "test_show" ];
       });
     })
-    # unblob 26.3.30: test_extractall_ignores_gnu_timestamp_prefix fails in the
-    # Nix build sandbox (extracted Vagrantfile missing), breaking system-path.
+    # unblob 26.3.30: test_extractall_ignores_gnu_timestamp_prefix fails because
+    # SafeTarFile.extractall skips the entry of a GNU tar archive carrying a
+    # timestamp prefix, so the expected Vagrantfile never lands in the extract
+    # dir. Upstream nixpkgs already deselects four other unblob tests; this one
+    # only covers that parsing corner case, not the unblob CLI we use, and a
+    # failing unblob otherwise breaks system-path and the whole rebuild.
     (final: prev: {
       unblob = prev.unblob.overridePythonAttrs (old: {
         disabledTests = (old.disabledTests or [ ]) ++ [
@@ -421,7 +425,6 @@ in
     mfcl3770cdwcupswrapper
     mfcl3770cdwlpr # Brother MFCL3770CDW driver
     microcode-intel # Microcode for Intel processors
-    unstable.mitmproxy # Man-in-the-middle proxy
     mjpg-streamer # Takes JPGs from Linux-UVC compatible webcams, filesystem or other input plugins and streams them as M-JPEG via HTTP to webbrowsers, VLC and other software
     most # Terminal pager with advanced features (e.g., multiple windows, horizontal scrolling, mouse support)
     mpv # Backend for SMPlayer.
@@ -506,11 +509,18 @@ in
     udisks
     unblob # Extract files from any kind of container formats
     unrar
+    unstable.cadcraft # 2D drafting app for DXF and DWG drawings
+    unstable.deckcraft # Presentation app with PPTX support
+    unstable.gridcraft # Spreadsheet app with XLSX, CSV and TSV support
+    unstable.mitmproxy # Man-in-the-middle proxy
     unstable.officecli # Command-line tool for creating, reading and editing Office documents
     unstable.opencode-desktop # AI coding agent desktop client
     unstable.opencode # Terminal code editor with a focus on simplicity and performance, written in Rust
+    unstable.pdfcraft # Open-source PDF workbench for reading, organizing, and securing documents
+    unstable.photocraft # Open-source, native image editor with layered PSD/PSB support
     unstable.pi-coding-agent # Coding agent CLI with read, bash, edit, write tools and session management
     unstable.vscode-fhs # Wrapped variant of vscode which launches in a FHS compatible environment, should allow for easy usage of extensions without nix-specific modifications
+    unstable.wordcraft # Word processor with DOCX, ODT and RTF support
     unzip
     usbmuxd # Daemon to multiplex connections to iOS devices (for tools like `ideviceinfo` and `idevicesyslog`)
     usbutils # `lsusb` — list USB devices
