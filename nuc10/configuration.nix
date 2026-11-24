@@ -425,6 +425,7 @@ in
     nixfmt-tree
     nmap # Free and open source utility for network discovery and security auditing
     nodejs_24 # Event-driven I/O framework for the V8 JavaScript engine
+    nodejs_26 # Event-driven I/O framework for the V8 JavaScript engine
     nordic # Nordic GTK theme
     ntfs3g # Read/write NTFS (Windows) drives
     numlockx # Allows to start X with NumLock turned on
@@ -1249,6 +1250,11 @@ in
           unbind %
           # don't rename windows automatically
           set-option -g allow-rename off
+
+          # Fix issues with opencode and Shift+Return
+          set -g extended-keys always
+          set -as terminal-features 'xterm*:extkeys'
+          set -s extended-keys-format csi-u
         '';
       };
 
