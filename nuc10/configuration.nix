@@ -1069,7 +1069,7 @@ in
           [[ -f ~/.bashrc_local ]] && . ~/.bashrc_local
         '';
         initExtra = ''
-          if command -v keychain > /dev/null 2>&1; then eval $(keychain --eval --nogui id_rsa --quiet); fi
+          if command -v keychain > /dev/null 2>&1; then eval $(keychain --eval --nogui id_ed25519 --quiet); fi
           if [[ "$TERM_PROGRAM" == "ghostty" ]]; then
             export TERM=xterm-256color
           fi
