@@ -217,6 +217,9 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Home Manager installs its profile via `nix profile`.
+  nix.settings.experimental-features = [ "nix-command" ];
+
   # To allow Firefox addons
   nixpkgs.config.packageOverrides = pkgs: {
     nur = import (builtins.fetchTarball "https://github.com/nix-community/NUR/archive/main.tar.gz") {
@@ -296,7 +299,7 @@ in
     croc # Terminal file transfer
     curl
     curlie # Terminal HTTP client
-    cutterPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
+    unstable.cutterPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
     dbeaver-bin
     dconf
     ddcui # Graphical user interface for ddcutil - control monitor settings
@@ -323,19 +326,22 @@ in
     flameshot
     frogmouth # Terminal markdown viewer
     fzf # Command-line fuzzy finder for files, command history, processes, and more, with interactive preview and multi-select capabilities
-    ghidra-extensions.findcrypt # Ghidra analysis plugin to locate cryptographic constants
-    ghidra-extensions.ghidra-delinker-extension # Ghidra extension for delinking executables back to object files
-    ghidra-extensions.ghidra-firmware-utils # Ghidra utilities for analyzing PC firmware
-    ghidra-extensions.ghidra-golanganalyzerextension # Facilitates the analysis of Golang binaries using Ghidra
-    ghidra-extensions.ghidraninja-ghidra-scripts # Scripts for the Ghidra software reverse engineering suite
-    ghidra-extensions.gnudisassembler # Leverage the binutils disassembler capabilities for various processors
-    ghidra-extensions.lightkeeper # Port of the Lighthouse plugin to GHIDRA
-    ghidra-extensions.machinelearning # Finds functions using ML
-    ghidra # Software reverse engineering (SRE) suite of tools
+    unstable.ghidra-extensions.findcrypt # Ghidra analysis plugin to locate cryptographic constants
+    unstable.ghidra-extensions.ghidra-delinker-extension # Ghidra extension for delinking executables back to object files
+    unstable.ghidra-extensions.ghidra-firmware-utils # Ghidra utilities for analyzing PC firmware
+    unstable.ghidra-extensions.ghidra-golanganalyzerextension # Facilitates the analysis of Golang binaries using Ghidra
+    unstable.ghidra-extensions.ghidraninja-ghidra-scripts # Scripts for the Ghidra software reverse engineering suite
+    unstable.ghidra-extensions.gnudisassembler # Leverage the binutils disassembler capabilities for various processors
+    unstable.ghidra-extensions.lightkeeper # Port of the Lighthouse plugin to GHIDRA
+    unstable.ghidra-extensions.machinelearning # Finds functions using ML
+    unstable.ghidra # Software reverse engineering (SRE) suite of tools
     ghostty # Terminal emulator with a focus on performance and simplicity, written in Rust
     gimp3-with-plugins # GNU Image Manipulation Program
     girouette # Modern Unix weather
     gitFull # Version control system for tracking changes in source code during software development
+    github-cli # GitHub CLI tool
+    github-desktop # GUI for managing Git and GitHub
+    github-mcp-server # GitHub's official MCP Server
     git-lfs # Git extension for versioning large files (e.g., media assets, datasets) by storing them outside the main repository
     gittyup # Terminal Git client with a focus on simplicity and speed, written in Rust
     gitui # Blazing fast terminal-ui for Git written in Rust
@@ -439,7 +445,7 @@ in
     nixfmt # Nixfmt is the official formatter for Nix language code
     nixfmt-tree
     nmap # Free and open source utility for network discovery and security auditing
-    nodejs_24 # Event-driven I/O framework for the V8 JavaScript engine
+    nodejs_26 # Event-driven I/O framework for the V8 JavaScript engine
     nordic # Nordic GTK theme
     ntfs3g # Read/write NTFS (Windows) drives
     numlockx # Allows to start X with NumLock turned on
@@ -469,9 +475,9 @@ in
     qFlipper # Cross-platform desktop tool to manage your flipper device
     remmina
     rich-cli # Terminal file previewer with support for images, PDFs, markdown, and more, using the rich library for beautiful formatting
-    rizinPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
-    rizinPlugins.sigdb # Rizin FLIRT Signature Database
-    rizin # UNIX-like reverse engineering framework and command-line toolset
+    unstable.rizinPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
+    unstable.rizinPlugins.sigdb # Rizin FLIRT Signature Database
+    unstable.rizin # UNIX-like reverse engineering framework and command-line toolset
     rofi-rbw-x11 # Rofi frontend for Bitwarden
     rpi-imager # Raspberry Pi Imaging Utility
     rsync
@@ -1263,6 +1269,11 @@ in
           unbind %
           # don't rename windows automatically
           set-option -g allow-rename off
+
+          # Fix issues with opencode and Shift+Return
+          set -g extended-keys always
+          set -as terminal-features 'xterm*:extkeys'
+          set -s extended-keys-format csi-u
         '';
       };
 
