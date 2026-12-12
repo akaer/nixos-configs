@@ -68,7 +68,7 @@ in
         # this line prevents hanging on network split
         automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid,noserverino,vers=3.11";
       in
-      [ "${automount_opts},credentials=/etc/nixos/smb-secrets-scan" ];
+      [ "${automount_opts},credentials=/run/agenix/smb-scan" ];
   };
 
   fileSystems."/mnt/backup" = {
@@ -79,7 +79,7 @@ in
         # this line prevents hanging on network split
         automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
-      [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
+      [ "${automount_opts},credentials=/run/agenix/smb-nas" ];
   };
 
   fileSystems."/mnt/dokumente" = {
@@ -90,7 +90,7 @@ in
         # this line prevents hanging on network split
         automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
-      [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
+      [ "${automount_opts},credentials=/run/agenix/smb-nas" ];
   };
 
   fileSystems."/mnt/photo" = {
@@ -101,7 +101,7 @@ in
         # this line prevents hanging on network split
         automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
-      [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
+      [ "${automount_opts},credentials=/run/agenix/smb-nas" ];
   };
 
   fileSystems."/mnt/video" = {
@@ -112,7 +112,7 @@ in
         # this line prevents hanging on network split
         automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
-      [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
+      [ "${automount_opts},credentials=/run/agenix/smb-nas" ];
   };
 
   # Set your time zone.

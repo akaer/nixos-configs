@@ -44,4 +44,18 @@
     group = "users";
     mode = "0400";
   };
+
+  age.secrets.smb-scan = {
+    file = ./secrets/smb-scan.age;
+    owner = "root";
+    group = "root";
+    mode = "0400";
+  };
+
+  age.secrets.smb-nas = {
+    file = ./secrets/smb-nas.age;
+    owner = "root";
+    group = "root";
+    mode = "0400";
+  };
 }
