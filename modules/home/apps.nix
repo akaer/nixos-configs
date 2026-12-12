@@ -186,6 +186,7 @@
   };
 
   programs.ghostty = {
+    enable = true;
     enableBashIntegration = true;
     enableFishIntegration = false;
 
