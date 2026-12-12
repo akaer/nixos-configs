@@ -7,4 +7,12 @@ in
     nuc10
     andrer
   ];
+  "smb-scan.age".publicKeys = [
+    nuc10
+    andrer
+  ];
+  "smb-nas.age".publicKeys = [
+    nuc10
+    andrer
+  ];
 }

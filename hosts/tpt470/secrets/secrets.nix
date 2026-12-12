@@ -7,4 +7,12 @@ in
     tpt470
     andrer
   ];
+  "smb-scan.age".publicKeys = [
+    tpt470
+    andrer
+  ];
+  "smb-nas.age".publicKeys = [
+    tpt470
+    andrer
+  ];
 }
