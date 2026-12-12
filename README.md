@@ -76,6 +76,25 @@ nix flake update nixpkgs nixpkgs-unstable
 git add flake.lock
 ```
 
+## Update helper
+
+`scripts/update.sh` wraps the regular maintenance tasks:
+
+```bash
+./scripts/update.sh all       # system + skills + vim + tmux + firmware check
+./scripts/update.sh system    # nix flake update + nixos-rebuild switch
+./scripts/update.sh skills    # npx skills update -g
+./scripts/update.sh vim tmux  # git pull for git-managed plugins (if any)
+./scripts/update.sh firmware  # refresh fwupd metadata and list updates
+./scripts/update.sh firmware-update  # install firmware updates
+./scripts/update.sh cleanup   # nix-collect-garbage + nix-store --optimise
+```
+
+`all` does not install firmware updates or run the GC; those are deliberate
+separate targets. Vim and tmux plugins are currently Nix/Home-Manager managed,
+so their git targets report that there is nothing to pull. If git-managed
+plugins are added later, the script picks them up automatically.
+
 ## Formatting
 
 ```bash
