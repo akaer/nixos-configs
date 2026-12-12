@@ -1,13 +1,35 @@
-{ ... }:
+{
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
     ../../modules/common.nix
   ];
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
+  # GRUB2 with the same Catppuccin theme as tpt470. The old systemd-boot
+  # entry stays in the firmware as a fallback until GRUB has proven reliable.
+  boot.loader.systemd-boot.enable = false;
+
+  boot.loader.grub.enable = true;
+  boot.loader.grub.device = "nodev";
+  boot.loader.grub.copyKernels = true;
+  boot.loader.grub.configurationLimit = 10;
+  boot.loader.grub.efiSupport = true;
+  boot.loader.grub.enableCryptodisk = true;
+  boot.loader.grub.theme = "${pkgs.catppuccin-grub}";
+  boot.loader.efi.efiSysMountPoint = "/boot";
   boot.loader.efi.canTouchEfiVariables = true;
+
+  boot.loader.grub.extraEntries = ''
+    menuentry "Reboot" {
+        reboot
+    }
+    menuentry "Poweroff" {
+        halt
+    }
+  '';
 
   boot.initrd.luks.devices."luks-3c7432fe-2f6c-484c-95ee-67da8afaf55b" = {
     device = "/dev/disk/by-uuid/3c7432fe-2f6c-484c-95ee-67da8afaf55b";
