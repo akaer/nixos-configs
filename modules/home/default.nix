@@ -7,6 +7,7 @@
     ./shell.nix
     ./apps.nix
     ./desktop.nix
+    ./packages.nix
   ];
 
   xdg.desktopEntries.nemo = {

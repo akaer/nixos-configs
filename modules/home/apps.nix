@@ -198,6 +198,7 @@
 
   programs.git = {
     enable = true;
+    package = pkgs.gitFull;
     lfs.enable = true;
     settings = {
       alias = {
@@ -354,5 +355,18 @@
       set -as terminal-features 'xterm*:extkeys'
       set -s extended-keys-format csi-u
     '';
+  };
+
+  programs.yazi = {
+    enable = true;
+    plugins = {
+      chmod = pkgs.yaziPlugins.chmod;
+      full-border = pkgs.yaziPlugins.full-border;
+      git = pkgs.yaziPlugins.git;
+      gitui = pkgs.yaziPlugins.gitui;
+      nord = pkgs.yaziPlugins.nord;
+      rich-preview = pkgs.yaziPlugins.rich-preview;
+      sudo = pkgs.yaziPlugins.sudo;
+    };
   };
 }

@@ -3,6 +3,8 @@
   overlays,
   isLaptop,
   wifiDevice,
+  unstable,
+  agenix,
   ...
 }:
 {
@@ -184,7 +186,15 @@
   };
 
   home-manager.useGlobalPkgs = true;
-  home-manager.extraSpecialArgs = { inherit isLaptop wifiDevice; };
+  home-manager.backupFileExtension = "backup";
+  home-manager.extraSpecialArgs = {
+    inherit
+      isLaptop
+      wifiDevice
+      unstable
+      agenix
+      ;
+  };
   home-manager.users.andrer = import ./home;
 
   services.fstrim.enable = true;
