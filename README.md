@@ -116,7 +116,7 @@ Both hosts use GRUB2 with the Catppuccin theme:
 - menu timeout: 20 seconds
 - `configurationLimit = 10` (keeps `/boot` from filling up)
 - `copyKernels = true`
-- kernel: default LTS (`pkgs.linuxPackages`)
+- kernel: latest stable (`pkgs.linuxPackages_latest`, currently 7.3.8)
 
 The old systemd-boot fallback was removed from the Nuc10.
 

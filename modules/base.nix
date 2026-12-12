@@ -14,7 +14,7 @@ let
 in
 {
   # The Linux kernel to use
-  boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Delete all files in /tmp during boot
   boot.tmp.cleanOnBoot = true;
