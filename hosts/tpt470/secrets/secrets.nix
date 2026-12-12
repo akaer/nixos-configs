@@ -15,4 +15,8 @@ in
     tpt470
     andrer
   ];
+  "smb-unterhaltung.age".publicKeys = [
+    tpt470
+    andrer
+  ];
 }
