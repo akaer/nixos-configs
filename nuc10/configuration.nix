@@ -1003,7 +1003,7 @@ in
       programs.rofi = {
         enable = true;
         settings.font = "Iosevka Nerd Font 10";
-        settings.location = "center";
+        settings.location = 0; # 0 = center (rofi >= 2 expects a number here)
         plugins = [
           pkgs.rofi-calc
           pkgs.rofi-emoji
