@@ -15,6 +15,20 @@ let
     config = {
       allowUnfree = true;
     };
+    overlays = [
+      (final: prev: {
+        # 2026.08.31 calls TaskMonitor.checkCanceled(), removed in Ghidra 12.2.
+        ghidra-extensions = prev.ghidra-extensions // {
+          ghidra-firmware-utils = prev.ghidra-extensions.ghidra-firmware-utils.overrideAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              sed -i "s/checkCanceled/checkCancelled/g" \
+                src/main/java/firmware/uefi_fv/UEFIFirmwareVolumeHeader.java \
+                src/main/java/firmware/cbfs/CBFSFileSystem.java
+            '';
+          });
+        };
+      })
+    ];
   };
   agenix = builtins.fetchTarball {
     # Stand main, 2026-02-04
@@ -32,7 +46,6 @@ in
 
   boot.initrd.luks.devices."luks-41c487f2-f414-43f2-be0b-b0590f069bdf" = {
     device = "/dev/disk/by-uuid/41c487f2-f414-43f2-be0b-b0590f069bdf";
-    preLVM = true; # Unlock before activating LVM
     allowDiscards = true; # Allow TRIM commands for SSDs
   };
 
@@ -253,6 +266,13 @@ in
         ];
       });
     })
+    # gittyup 2.0.0 + CMake 4.5: FindPkgLibraries resolves libssh2 twice and
+    # fails on the second pass. Use OpenSSH instead of libssh2 until fixed.
+    (final: prev: {
+      gittyup = prev.gittyup.overrideAttrs (old: {
+        cmakeFlags = old.cmakeFlags ++ [ "-DUSE_SSH:STRING=exec" ];
+      });
+    })
   ];
 
   environment.systemPackages = with pkgs; [
@@ -354,8 +374,6 @@ in
     gst_all_1.gst-plugins-base # Core set of essential GStreamer plugins (e.g. Ogg, Theora, Vorbis)
     gst_all_1.gst-plugins-good # Well-supported plugins under good licensing (e.g. Matroska, FLAC, RTP)
     gst_all_1.gst-plugins-ugly # Plugins with potential licensing or patent issues (e.g. MP3, MPEG-2)
-    gst_all_1.gst-vaapi # Plugin enabling VA-API hardware-accelerated video encoding/decoding
-    gtk-engine-murrine # Very flexible theme engine
     guvcview # Simple interface for devices supported by the linux UVC driver
     gxmessage # Graphical message box utility for X11, similar to `zenity` or `kdialog`, allowing you to display simple dialog boxes from shell scripts or the command line
     hexedit # View and edit files in hexadecimal or in ASCII
@@ -763,8 +781,7 @@ in
 
       qt = {
         enable = true;
-        style.package = pkgs.libsForQt5.qtstyleplugins;
-        platformTheme.name = "gtk";
+        platformTheme.name = "gtk3";
       };
 
       home.sessionVariables = {
@@ -1000,8 +1017,8 @@ in
 
       programs.rofi = {
         enable = true;
-        font = "Iosevka Nerd Font 10";
-        location = "center";
+        settings.font = "Iosevka Nerd Font 10";
+        settings.location = "center";
         plugins = [
           pkgs.rofi-calc
           pkgs.rofi-emoji
@@ -1588,8 +1605,8 @@ in
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    ipv4 = true;
-    ipv6 = true;
+    settings.server.use-ipv4 = true;
+    settings.server.use-ipv6 = true;
     openFirewall = true;
   };
   services.dbus.enable = true;
