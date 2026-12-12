@@ -39,8 +39,8 @@
 
   networking.hostName = "nuc10";
 
-  hardware.bluetooth.enable = false;
-  hardware.bluetooth.powerOnBoot = false;
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
 
   age.secrets.claude-env = {
     file = ./secrets/claude-env.age;

@@ -1,18 +1,18 @@
 {
+  lib,
   pkgs,
+  isLaptop,
   ...
 }:
 {
   programs.dconf.enable = true;
   programs.i3lock.enable = true;
 
-  powerManagement.powertop.enable = false;
-
-  services.acpid.enable = true;
   services.blueman.enable = true;
   services.printing.enable = true;
   services.gvfs.enable = true;
-  services.illum.enable = true;
+
+  services.illum.enable = lib.mkIf isLaptop true; # Laptop backlight keys
   # cpupower-gui 1.0.0 is broken with Python 3.14: its `config apply`
   # subcommand passes action="store_true" for a positional argument, so the boot
   # unit fails and makes `nixos-rebuild switch` exit with status 4. TLP already
@@ -30,7 +30,7 @@
     alsa.support32Bit = true;
   };
 
-  services.tlp = {
+  services.tlp = lib.mkIf isLaptop {
     enable = true;
     settings = {
       CPU_SCALING_GOVERNOR_ON_AC = "performance";
