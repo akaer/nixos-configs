@@ -81,6 +81,7 @@
     gparted # Graphical disk partitioning tool
     guvcview # Simple interface for devices supported by the linux UVC driver
     gxmessage # Graphical message box utility for X11, similar to `zenity` or `kdialog`, allowing you to display simple dialog boxes from shell scripts or the command line
+    unstable.handy # Free, open source, offline speech-to-text application
     hexedit # View and edit files in hexadecimal or in ASCII
     hextazy # TUI hexeditor in Rust with colored bytes
     hopper # MacOS and Linux Disassembler
