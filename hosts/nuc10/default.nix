@@ -62,4 +62,11 @@
     group = "root";
     mode = "0400";
   };
+
+  age.secrets.smb-unterhaltung = {
+    file = ./secrets/smb-unterhaltung.age;
+    owner = "root";
+    group = "root";
+    mode = "0400";
+  };
 }

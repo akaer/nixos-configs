@@ -15,4 +15,8 @@ in
     nuc10
     andrer
   ];
+  "smb-unterhaltung.age".publicKeys = [
+    nuc10
+    andrer
+  ];
 }
