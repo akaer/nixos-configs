@@ -8,6 +8,11 @@
     ../../modules/common.nix
   ];
 
+  age.identityPaths = [
+    "/home/andrer/.config/age/host.key"
+    "/home/andrer/.config/age/user.key"
+  ];
+
   # systemd-boot is disabled; GRUB2 with the Catppuccin theme is the managed
   # loader. The old systemd-boot firmware entry is removed separately.
   boot.loader.systemd-boot.enable = false;

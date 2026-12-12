@@ -8,6 +8,11 @@
     ../../modules/common.nix
   ];
 
+  age.identityPaths = [
+    "/home/andrer/.config/age/host.key"
+    "/home/andrer/.config/age/user.key"
+  ];
+
   boot.initrd.luks.devices."luks-41c487f2-f414-43f2-be0b-b0590f069bdf" = {
     device = "/dev/disk/by-uuid/41c487f2-f414-43f2-be0b-b0590f069bdf";
     allowDiscards = true; # Allow TRIM commands for SSDs
