@@ -258,6 +258,10 @@
           notification = false;
         }
         {
+          command = "handy --start-hidden";
+          notification = false;
+        }
+        {
           command = "tail-tray";
           notification = false;
         }
