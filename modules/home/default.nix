@@ -8,6 +8,7 @@
     ./apps.nix
     ./desktop.nix
     ./packages.nix
+    ./opencode.nix
   ];
 
   xdg.desktopEntries.nemo = {
