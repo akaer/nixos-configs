@@ -22,4 +22,9 @@
     };
     plugins = [ "@dietrichgebert/ponytail" ];
   };
+
+  xdg.configFile."opencode/skills" = {
+    source = ./opencode-skills;
+    recursive = true;
+  };
 }
