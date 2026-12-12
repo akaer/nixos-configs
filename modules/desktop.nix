@@ -13,7 +13,11 @@
   services.printing.enable = true;
   services.gvfs.enable = true;
   services.illum.enable = true;
-  services.cpupower-gui.enable = true;
+  # cpupower-gui 1.0.0 is broken with Python 3.14: its `config apply`
+  # subcommand passes action="store_true" for a positional argument, so the boot
+  # unit fails and makes `nixos-rebuild switch` exit with status 4. TLP already
+  # manages the CPU governor, so disable the boot/user units.
+  services.cpupower-gui.enable = false;
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
