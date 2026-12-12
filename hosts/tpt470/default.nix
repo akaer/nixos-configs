@@ -38,8 +38,6 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
-  environment.systemPackages = [ pkgs.autorandr ];
-
   age.secrets.claude-env = {
     file = ./secrets/claude-env.age;
     owner = "andrer";

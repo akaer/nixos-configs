@@ -3,6 +3,7 @@
   lib,
   isLaptop,
   wifiDevice,
+  config,
   ...
 }:
 {
@@ -341,7 +342,7 @@
       max_history = 150;
     };
     ctlSettings = {
-      server_endpoint = "/run/user/1000/clipcat/grpc.sock";
+      server_endpoint = "/run/user/${toString config.home.uid}/clipcat/grpc.sock";
       log = {
         file_path = "/tmp/clipcatctl.log";
         emit_journald = true;
@@ -351,7 +352,7 @@
       };
     };
     menuSettings = {
-      server_endpoint = "/run/user/1000/clipcat/grpc.sock";
+      server_endpoint = "/run/user/${toString config.home.uid}/clipcat/grpc.sock";
       finder = "rofi";
       rofi = {
         line_length = 100;

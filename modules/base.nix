@@ -5,8 +5,13 @@
   wifiDevice,
   unstable,
   agenix,
+  config,
   ...
 }:
+let
+  uid = toString config.users.users.andrer.uid;
+  gid = toString config.ids.gids.users;
+in
 {
   # The Linux kernel to use
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -41,12 +46,8 @@
   hardware = {
     alsa.enablePersistence = true;
     cpu.intel.updateMicrocode = true;
-    enableAllFirmware = true;
     enableRedistributableFirmware = true;
     logitech.wireless.enable = true;
-    firmware = with pkgs; [
-      wireless-regdb
-    ];
     graphics.enable32Bit = true;
     graphics.enable = true;
     i2c.enable = true;
@@ -65,7 +66,7 @@
     options =
       let
         # this line prevents hanging on network split
-        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=1000,gid=100,forceuid,forcegid,noserverino,vers=3.11";
+        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid,noserverino,vers=3.11";
       in
       [ "${automount_opts},credentials=/etc/nixos/smb-secrets-scan" ];
   };
@@ -76,7 +77,7 @@
     options =
       let
         # this line prevents hanging on network split
-        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=1000,gid=100,forceuid,forcegid";
+        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
       [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
   };
@@ -87,7 +88,7 @@
     options =
       let
         # this line prevents hanging on network split
-        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=1000,gid=100,forceuid,forcegid";
+        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
       [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
   };
@@ -98,7 +99,7 @@
     options =
       let
         # this line prevents hanging on network split
-        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=1000,gid=100,forceuid,forcegid";
+        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
       [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
   };
@@ -109,7 +110,7 @@
     options =
       let
         # this line prevents hanging on network split
-        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=1000,gid=100,forceuid,forcegid";
+        automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,uid=${uid},gid=${gid},forceuid,forcegid";
       in
       [ "${automount_opts},credentials=/etc/nixos/smb-secrets-nas" ];
   };
@@ -175,6 +176,8 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.andrer = {
     isNormalUser = true;
+    uid = 1000;
+    group = "users";
     description = "André Raabe";
     extraGroups = [
       "audio"
@@ -208,7 +211,6 @@
   services.fwupd.enable = true;
   services.usbmuxd.enable = true;
   services.dbus.enable = true;
-  services.dbus.packages = [ pkgs.dconf ];
 
   programs.nix-ld.enable = true;
   programs.ssh.startAgent = true;
