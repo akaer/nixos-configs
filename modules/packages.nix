@@ -27,7 +27,6 @@
     hunspell
     hunspellDicts.de_DE
     hyphenDicts.de_DE
-    libvirt
     linux-firmware
     logitech-udev-rules # Linux devices manager for the Logitech Unifying Receiver
     logrotate # Required for rotating logs and automatic updates
@@ -45,7 +44,6 @@
     unstable.cutterPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
     unstable.rizinPlugins.rz-ghidra # Deep ghidra decompiler and sleigh disassembler integration for rizin
     usbmuxd # Daemon to multiplex connections to iOS devices
-    virt-manager
     wireguard-tools
     wireless-regdb
     xdg-desktop-portal-gtk # Desktop integration portals for sandboxed apps

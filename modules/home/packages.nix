@@ -111,26 +111,10 @@
     lazygit # Simple terminal UI for git commands
     lazyjournal # TUI for journalctl, file system logs, as well as Docker and Podman containers
     lazysql # Cross-platform TUI database management tool written in Go
-    libaom # AOMedia Video 1 (AV1) codec library
-    libexif # EXIF metadata support (extract metadata like camera info and timestamps)
     libimobiledevice # Library to communicate with iOS devices (for tools like `ideviceinfo` and `idevicesyslog`)
-    libjpeg # JPEG image support (commonly used format)
-    libnotify
-    libpng # PNG image support (including transparent images)
-    libraw # RAW image format support (for images from digital cameras)
     libreoffice
     librewolf # Fork of Firefox, focused on privacy, security and freedom
-    libsecret # Library for storing and retrieving passwords and other secrets (also used by vkbasalt to store shader-repo API keys)
-    libtheora # Theora video compression codec (open VP3 implementation)
-    libtiff # TIFF format support (used for high-quality images and scanning)
-    libv4l # Video4Linux2 (V4L2) library for video capture and output (for webcams)
     libva-utils
-    libva # Video Acceleration API (VA-API) for hardware-accelerated video decoding/encoding
-    libvpx # VP8/VP9 video codec library from Google
-    libwebp # WebP format support (modern image format, often used on websites)
-    libx11 # Core X11 protocol client library (aka "Xlib")
-    libxext
-    libxpm # X Pixmap (XPM) image file format library
     linuxPackages_latest.cpupower # Tool to examine and tune power saving features
     litecli # Terminal client for SQLite databases with autocompletion and syntax highlighting
     lm_sensors # Read CPU temperatures, fan speeds, voltages, etc.
@@ -163,8 +147,6 @@
     obs-studio # Powerful open-source software for video recording and live streaming
     ocrmypdf # Adds an OCR text layer to scanned PDF files, allowing them to be searched
     omnissa-horizon-client
-    open-fprintd # Fprintd replacement which allows you to have your own backend as a standalone service
-    openjpeg # JPEG 2000 format support (used in some PDFs, publishing, and archival)
     openssl
     optipng # Terminal PNG optimizer
     pamixer
@@ -232,7 +214,6 @@
     usbutils # `lsusb` — list USB devices
     util-linux
     v4l-utils # V4L utils and libv4l, provide common image formats regardless of the v4l device (for webcams)
-    vde2 # Virtual Distributed Ethernet, an Ethernet compliant virtual network
     vkbasalt # Vulkan post-processing (e.g., contrast, sharpening)
     vkd3d # Direct3D 12 to Vulkan translation (Wine/Proton)
     vlc
@@ -261,9 +242,8 @@
     zbar # Terminal barcode reader (supports various 1D and 2D barcode formats, e.g., QR codes)
     zellij # Terminal workspace with batteries included, written in Rust, with support for tabs, splits, plugins, and more
     zenmap # Offical nmap Security Scanner GUI
-    (texlive.combine {
-      inherit (texlive)
-        scheme-medium
+    (texliveSmall.withPackages (
+      ps: with ps; [
         xifthen
         ifmtarg
         framed
@@ -276,7 +256,7 @@
         ulem
         hyperref
         capt-of
-        ;
-    })
+      ]
+    ))
   ];
 }

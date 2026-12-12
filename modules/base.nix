@@ -165,6 +165,13 @@
 
   nixpkgs.overlays = overlays.stable;
 
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 14d";
+  };
+
+  nix.optimise.automatic = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.andrer = {
     isNormalUser = true;
