@@ -208,7 +208,7 @@
 
   environment.variables = {
     EDITOR = "vim";
-    TERMINAL = "alacritty";
+    TERMINAL = "ghostty";
     BROWSER = "firefox";
     DEFAULT_BROWSER = "firefox";
     NIXPKGS_ALLOW_UNFREE = 1;

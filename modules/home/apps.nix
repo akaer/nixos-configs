@@ -191,9 +191,19 @@
     enableFishIntegration = false;
 
     settings = {
-      font-size = 10;
-      bold-is-bright = true;
-      shell-integration = "none";
+      font-family = "Iosevka Nerd Font";
+      font-size = if isLaptop then 7 else 11;
+      theme = "Nord";
+      window-padding-x = 10;
+      window-padding-y = 10;
+      window-decoration = "none";
+      cursor-style = "block";
+      cursor-style-blink = true;
+      mouse-hide-while-typing = true;
+      copy-on-select = "clipboard";
+      window-inherit-working-directory = true;
+      window-save-state = "always";
+      notify-on-command-finish = "unfocused";
     };
   };
 

@@ -220,6 +220,7 @@
     '';
     config = {
       modifier = "Mod4";
+      terminal = "ghostty";
       fonts = {
         names = [ "Iosevka Nerd Font" ];
         style = "Regular";
@@ -260,7 +261,7 @@
           notification = false;
         }
       ];
-      menu = "\"rofi -modi window,drun,run,ssh,calc -icon-theme 'Papirus-Nord' -show-icons -show drun -sidebar-mode -terminal i3-sensible-terminal -theme 'Arc-Dark'\"";
+      menu = "\"rofi -modi window,drun,run,ssh,calc -icon-theme 'Papirus-Nord' -show-icons -show drun -sidebar-mode -terminal ghostty -theme 'Arc-Dark'\"";
       keybindings = lib.mkOptionDefault {
         "Mod4+Shift+e" = "mode \"$mode_system\"";
       };
