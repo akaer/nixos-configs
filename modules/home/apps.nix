@@ -194,8 +194,8 @@
       font-family = "Iosevka Nerd Font";
       font-size = if isLaptop then 7 else 11;
       theme = "Nord";
-      window-padding-x = 10;
-      window-padding-y = 10;
+      window-padding-x = 5;
+      window-padding-y = 5;
       window-decoration = "none";
       cursor-style = "block";
       cursor-style-blink = true;
