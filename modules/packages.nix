@@ -64,6 +64,7 @@
     dotnet-sdk_10
     dunst
     dxvk # Direct3D 9/10/11 to Vulkan translation (Wine/Proton)
+    efibootmgr # Manage UEFI boot entries
     elfutils
     ethtool # Utility for controlling network drivers and hardware
     exfatprogs # exFAT filesystem userspace utilities
