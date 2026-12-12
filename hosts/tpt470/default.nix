@@ -16,6 +16,8 @@
   boot.loader.grub.enable = true; # Enable GRUB as the bootloader
   boot.loader.grub.device = "nodev"; # Install GRUB on the EFI system partition
   boot.loader.grub.copyKernels = true; # Activate automatic copying of kernel files
+  boot.loader.grub.configurationLimit = 10; # Keep /boot from filling up
+  boot.loader.grub.timeout = 20; # Show the GRUB menu for 20 seconds
   boot.loader.grub.efiSupport = true; # Enable EFI support for GRUB
   boot.loader.grub.enableCryptodisk = true; # Enable GRUB support for encrypted disks
   boot.loader.grub.theme = "${pkgs.catppuccin-grub}";

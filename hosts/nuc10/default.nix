@@ -8,14 +8,15 @@
     ../../modules/common.nix
   ];
 
-  # GRUB2 with the same Catppuccin theme as tpt470. The old systemd-boot
-  # entry stays in the firmware as a fallback until GRUB has proven reliable.
+  # systemd-boot is disabled; GRUB2 with the Catppuccin theme is the managed
+  # loader. The old systemd-boot firmware entry is removed separately.
   boot.loader.systemd-boot.enable = false;
 
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "nodev";
   boot.loader.grub.copyKernels = true;
   boot.loader.grub.configurationLimit = 10;
+  boot.loader.grub.timeout = 20;
   boot.loader.grub.efiSupport = true;
   boot.loader.grub.enableCryptodisk = true;
   boot.loader.grub.theme = "${pkgs.catppuccin-grub}";
