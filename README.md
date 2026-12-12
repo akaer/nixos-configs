@@ -103,27 +103,46 @@ nix fmt
 
 ## Secrets
 
-Secrets are managed with [agenix](https://github.com/ryantm/agenix). Each host
-has its own `secrets/secrets.nix` with the public keys allowed to decrypt its
-secrets.
+Secrets are managed with [agenix](https://github.com/ryantm/agenix) and are
+encrypted to post-quantum age keys. Each host has its own
+`secrets/secrets.nix` with the public keys allowed to decrypt its secrets.
 
 Current secrets:
 
 - `claude-env.age` — environment for Claude/OpenCode
 - `smb-scan.age` — CIFS credentials for `/mnt/scan`
 - `smb-nas.age` — CIFS credentials for the NAS mounts
+- `smb-unterhaltung.age` — additional CIFS credentials
+
+Each host has a host key and a user key under `~/.config/age/`:
+
+```text
+~/.config/age/host.key   # used by the agenix activation service
+~/.config/age/user.key   # used when editing secrets manually
+```
+
+The private keys stay on their host and are not in the repository.
 
 Edit a secret from the host's secrets directory:
 
 ```bash
 cd hosts/nuc10/secrets
-agenix -e claude-env.age
-agenix -e smb-scan.age
-agenix -e smb-nas.age
+agenix -e claude-env.age -i ~/.config/age/user.key
+agenix -e smb-scan.age -i ~/.config/age/user.key
+agenix -e smb-nas.age -i ~/.config/age/user.key
+agenix -e smb-unterhaltung.age -i ~/.config/age/user.key
 ```
 
-On tpt470 use `hosts/tpt470/secrets/`. The `.age` files are host-specific;
-do not copy them between machines.
+On tpt470 use `hosts/tpt470/secrets/`.
+
+Verify that a file uses post-quantum encryption:
+
+```bash
+age-inspect hosts/nuc10/secrets/smb-scan.age
+```
+
+The output should list `mlkem768x25519` and
+`This file uses post-quantum encryption.`
 
 The decrypted files are available at `/run/agenix/` after activation. The CIFS
 mounts use `/run/agenix/smb-scan` and `/run/agenix/smb-nas`.
