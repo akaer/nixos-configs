@@ -14,7 +14,7 @@ let
 in
 {
   # The Linux kernel to use
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages;
 
   # Delete all files in /tmp during boot
   boot.tmp.cleanOnBoot = true;
@@ -57,7 +57,6 @@ in
   fileSystems."/".options = [
     "noatime"
     "nodiratime"
-    "discard"
   ];
 
   fileSystems."/mnt/scan" = {
@@ -214,6 +213,23 @@ in
 
   programs.nix-ld.enable = true;
   programs.ssh.startAgent = true;
+
+  # nix-index-database replaces the nixpkgs programs.sqlite, so wire a small
+  # command-not-found handler that queries nix-locate.
+  programs.bash.interactiveShellInit = ''
+    command_not_found_handle() {
+      local cmd="$1"
+      if command -v nix-locate >/dev/null 2>&1; then
+        local matches
+        matches=$(nix-locate --minimal --whole-name "bin/$cmd" 2>/dev/null | head -n 10)
+        if [ -n "$matches" ]; then
+          echo "The program '$cmd' is not in your PATH. It is provided by:" >&2
+          printf '  %s\n' $matches >&2
+        fi
+      fi
+      return 127
+    }
+  '';
 
   environment.variables = {
     EDITOR = "vim";

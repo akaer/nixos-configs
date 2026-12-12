@@ -115,7 +115,7 @@
     libreoffice
     librewolf # Fork of Firefox, focused on privacy, security and freedom
     libva-utils
-    linuxPackages_latest.cpupower # Tool to examine and tune power saving features
+    linuxPackages.cpupower # Tool to examine and tune power saving features
     litecli # Terminal client for SQLite databases with autocompletion and syntax highlighting
     lm_sensors # Read CPU temperatures, fan speeds, voltages, etc.
     lsd # A modern replacement for 'ls' with a focus on simplicity and color, written in Rust

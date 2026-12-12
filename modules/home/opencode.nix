@@ -23,6 +23,18 @@
     plugins = [ "@dietrichgebert/ponytail" ];
   };
 
+  xdg.configFile."opencode/cli.json".text = builtins.toJSON {
+    "$schema" = "https://opencode.ai/v2/cli.json";
+    theme.name = "nord";
+    diffs.wrap = "word";
+    session = {
+      sidebar = "auto";
+      scrollbar = false;
+      thinking = "hide";
+    };
+    animations = true;
+  };
+
   xdg.configFile."opencode/skills" = {
     source = ./opencode-skills;
     recursive = true;

@@ -31,7 +31,10 @@ host directories only contain the machine-specific differences.
         ├── default.nix
         ├── shell.nix
         ├── apps.nix
-        └── desktop.nix
+        ├── desktop.nix
+        ├── packages.nix
+        ├── opencode.nix
+        └── opencode-skills/
 ```
 
 ## Cloning
@@ -50,16 +53,14 @@ sudo nixos-rebuild switch --flake .#nuc10
 sudo nixos-rebuild switch --flake .#tpt470
 ```
 
-On the first switch the running system does not have the `flakes` experimental
-feature enabled yet. Use:
+On a system that does not have the `flakes` experimental feature enabled yet:
 
 ```bash
 sudo nixos-rebuild switch --flake .#nuc10 \
   --option experimental-features "nix-command flakes"
 ```
 
-After that, `flakes` is enabled by `modules/base.nix` and the shorter command
-works.
+After that, `flakes` is enabled by `modules/base.nix`.
 
 ## Updating
 
@@ -68,7 +69,7 @@ nix flake update
 sudo nixos-rebuild switch --flake .#nuc10
 ```
 
-To update only some inputs:
+Only selected inputs:
 
 ```bash
 nix flake update nixpkgs nixpkgs-unstable
@@ -87,42 +88,109 @@ Secrets are managed with [agenix](https://github.com/ryantm/agenix). Each host
 has its own `secrets/secrets.nix` with the public keys allowed to decrypt its
 secrets.
 
+Current secrets:
+
+- `claude-env.age` — environment for Claude/OpenCode
+- `smb-scan.age` — CIFS credentials for `/mnt/scan`
+- `smb-nas.age` — CIFS credentials for the NAS mounts
+
 Edit a secret from the host's secrets directory:
 
 ```bash
 cd hosts/nuc10/secrets
 agenix -e claude-env.age
+agenix -e smb-scan.age
+agenix -e smb-nas.age
 ```
 
-Or without the CLI installed:
+On tpt470 use `hosts/tpt470/secrets/`. The `.age` files are host-specific;
+do not copy them between machines.
+
+The decrypted files are available at `/run/agenix/` after activation. The CIFS
+mounts use `/run/agenix/smb-scan` and `/run/agenix/smb-nas`.
+
+## Boot
+
+Both hosts use GRUB2 with the Catppuccin theme:
+
+- menu timeout: 20 seconds
+- `configurationLimit = 10` (keeps `/boot` from filling up)
+- `copyKernels = true`
+- kernel: default LTS (`pkgs.linuxPackages`)
+
+The old systemd-boot fallback was removed from the Nuc10.
+
+## Nix hygiene
+
+`modules/base.nix` enables the automatic Nix maintenance timers:
+
+- `nix.gc.automatic` — daily, deletes generations older than 14 days
+- `nix.optimise.automatic` — daily store optimisation
+
+Manual cleanup is still possible:
 
 ```bash
-nix run github:ryantm/agenix -- -e claude-env.age
-```
-
-The decrypted files are available at `/run/agenix/` after activation.
-
-## Cleanup
-
-```bash
-sudo nix-collect-garbage -d
+sudo nix-collect-garbage --delete-older-than 14d
 sudo nix-store --optimise
 ```
 
-## Structure notes
+## OpenCode, skills and agents
 
-- `modules/common.nix` imports all shared system modules.
-- `hosts/<host>/default.nix` contains only boot loader, LUKS device, hostname,
-  Bluetooth, secrets and other machine-specific settings.
-- `modules/home/` contains the shared Home Manager configuration. The
-  differences between the two machines (`isLaptop`, `wifiDevice`) are passed
-  from `flake.nix` via `home-manager.extraSpecialArgs`.
-- The package lists are intentionally still in `modules/packages.nix` and
-  `modules/home/default.nix`; moving user packages from the system profile to
-  Home Manager is a separate step.
-- Flake-based systems do not ship nixpkgs' `programs.sqlite`, so
-  `command-not-found` is disabled. Add `nix-index-database` if you want the
-  package suggestions back.
+OpenCode is configured declaratively in `modules/home/opencode.nix`:
+
+- MCP servers: `rea` and `context7`
+- plugin: `@dietrichgebert/ponytail`
+- TUI config (`cli.json`): Nord theme, word-wrapped diffs, hidden thinking
+
+The four OpenCode skills under `~/.config/opencode/skills` live in
+`modules/home/opencode-skills/` and are deployed by Home Manager.
+
+The larger skill store in `~/.agents` is managed by the `skills` CLI
+(`npx skills`) and is currently synced manually from the Nuc10:
+
+```bash
+rsync -a --delete ~/.agents/ tpt470:/home/andrer/.agents/
+```
+
+Update installed skills on both hosts with:
+
+```bash
+npx skills update -g
+```
+
+Check MCP status:
+
+```bash
+opencode mcp list
+```
+
+## Nix index
+
+`nix-index-database` provides `nix-locate` and the missing-command suggestions
+instead of nixpkgs' `programs.sqlite`:
+
+```bash
+nix-locate bin/ghostty
+```
+
+A small Bash `command_not_found_handle` in `modules/base.nix` queries
+`nix-locate` for missing commands.
+
+## Firewall
+
+The firewall is intentionally disabled on both hosts. Docker, published
+container ports and local development services are used heavily; the firewall
+would need constant maintenance. This is a deliberate trade-off.
+
+## Package management
+
+- `modules/packages.nix` contains only boot, hardware, service, printer/scanner
+  and firmware packages.
+- `modules/home/packages.nix` and the Home Manager program modules contain the
+  user applications.
+- Machine differences (`isLaptop`, `wifiDevice`) are passed from `flake.nix` via
+  `home-manager.extraSpecialArgs`.
+- TLP and the backlight helper (`illum`) are enabled only on the ThinkPad.
 
 ## Resources
 
@@ -130,6 +198,7 @@ sudo nix-store --optimise
 - https://nix-community.github.io/home-manager/
 - https://github.com/ryantm/agenix
 - https://github.com/nix-community/NUR
+- https://github.com/nix-community/nix-index-database
 - https://github.com/enoren5/vbox-nixos-configs/tree/main
 - https://gvolpe.com/blog/home-manager-dotfiles-management/
 - https://github.com/Alan01252/nixos-config/

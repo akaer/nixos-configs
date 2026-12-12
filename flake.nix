@@ -19,6 +19,11 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -29,6 +34,7 @@
       home-manager,
       agenix,
       nur,
+      nix-index-database,
       ...
     }:
     let
@@ -65,6 +71,10 @@
             (./. + "/hosts/${name}/default.nix")
             home-manager.nixosModules.home-manager
             agenix.nixosModules.default
+            nix-index-database.nixosModules.default
+            {
+              programs.nix-index.package = nix-index-database.packages.${system}.nix-index-with-stable-db;
+            }
           ];
         };
     in
