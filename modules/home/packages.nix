@@ -143,8 +143,6 @@
     nodejs_26 # Event-driven I/O framework for the V8 JavaScript engine
     numlockx # Allows to start X with NumLock turned on
     nvtopPackages.full # Real-time GPU monitor (NVIDIA/AMD/Intel)
-    obsidian-export # Rust library and CLI to export an Obsidian vault to regular Markdown
-    obsidian # Powerful knowledge base that works on top of a local folder of plain text Markdown files
     obs-studio # Powerful open-source software for video recording and live streaming
     ocrmypdf # Adds an OCR text layer to scanned PDF files, allowing them to be searched
     omnissa-horizon-client
@@ -174,7 +172,6 @@
     scite # Lightweight and powerful source code editor with support for many programming languages, syntax highlighting, and extensibility through Lua scripting
     scrcpy # Display and control Android devices connected via USB (or over TCP/IP)
     screenfetch
-    #sequoia-sq # Command line application exposing a useful set of OpenPGP functionality for common tasks
     serie # Rich git commit graph in your terminal, like magic
     shellcheck # Shell script analysis tool
     signal-desktop # Private, simple, and secure messenger

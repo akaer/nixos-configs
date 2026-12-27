@@ -34,7 +34,7 @@
     mfcl3770cdwlpr # Brother MFCL3770CDW driver
     microcode-intel # Microcode for Intel processors
     nixfmt # Nixfmt is the official formatter for Nix language code
-    nixfmt-tree
+    nixfmt-tree # Official Nix formatter zero-setup starter using treefmt
     nordic # Nordic GTK theme
     ntfs3g # Read/write NTFS (Windows) drives
     papirus-nord
