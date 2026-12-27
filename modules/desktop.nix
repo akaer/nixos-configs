@@ -8,6 +8,11 @@
   programs.dconf.enable = true;
   programs.i3lock.enable = true;
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   services.blueman.enable = true;
   services.printing.enable = true;
   services.gvfs.enable = true;

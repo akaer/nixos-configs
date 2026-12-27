@@ -1,7 +1,31 @@
 {
+  config,
   pkgs,
   ...
 }:
+let
+  silverbullet = pkgs.writeShellApplication {
+    name = "silverbullet";
+    runtimeInputs = with pkgs; [
+      coreutils
+      curl
+    ];
+    text = ''
+      app="${config.home.homeDirectory}/Applications/SilverBullet.AppImage"
+      url="https://release.silverbullet.md/electron/artifacts/3.0.2/linux/x64/SilverBullet-3.0.2-linux-x86_64.AppImage"
+
+      if [ ! -x "$app" ]; then
+        mkdir -p "$(dirname "$app")"
+        tmp="$app.part.$$"
+        curl -fL --retry 3 -o "$tmp" "$url"
+        chmod +x "$tmp"
+        mv "$tmp" "$app"
+      fi
+
+      exec "$app" "$@"
+    '';
+  };
+in
 {
   imports = [
     ./shell.nix
@@ -14,6 +38,13 @@
   xdg.desktopEntries.nemo = {
     name = "Nemo";
     exec = "${pkgs.nemo-with-extensions}/bin/nemo";
+  };
+
+  xdg.desktopEntries.silverbullet = {
+    name = "SilverBullet";
+    exec = "${silverbullet}/bin/silverbullet";
+    categories = [ "Office" ];
+    terminal = false;
   };
 
   xdg.mimeApps = {
@@ -46,6 +77,7 @@
   };
 
   home.packages = with pkgs; [
+    silverbullet
     corefonts
     font-awesome_6
     noto-fonts

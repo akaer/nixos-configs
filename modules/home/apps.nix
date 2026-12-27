@@ -149,7 +149,6 @@
         };
         extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
           bitwarden
-          languagetool
           linkding-extension
           privacy-badger
           theme-nord-polar-night
